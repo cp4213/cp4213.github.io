@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Meguitan ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff0f5, #ffe4e1, #fffafc);
+      color: #4a2c2a;
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 105, 135, 0.35);
+      animation: floatUp linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      color: #c2185b;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      max-width: 750px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background: #c2185b;
+      color: white;
+      border: none;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 30px rgba(194, 24, 91, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #a3154c;
+    }
+
+    section {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      color: #ad1457;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .message {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 2rem;
+    }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+      transition: transform 0.25s ease;
+    }
+
+    .photo:hover {
+      transform: scale(1.02);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      padding: 0.9rem 1rem 1.1rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #6d4c41;
+      background: #fff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .moment {
+      background: #fff;
+      padding: 1rem 1.2rem;
+      border-left: 5px solid #ec407a;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .moment strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #ad1457;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: #7a4b5a;
+      font-size: 0.95rem;
+    }
+
+    .hidden-message {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+      display: none;
+      color: #7b1e4f;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .music-note {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #8d5b6a;
+    }
+
+    @media (max-width: 640px) {
+      .photo img {
+        height: 260px;
+      }
+
+      .card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <header>
+    <h1>Para ti, mi Meguitan de mi corazón ❤️</h1>
+    <p class="subtitle">
+      Hice esta pequeña muestra de mi amor, porque aunque esté estudiando, trabajando, jugando o algo más, siempre estoy pensando en ti
+    </p>
+    <button class="btn" onclick="mostrarMensaje()">Haz clic aquí</button>
+    <p class="hidden-message" id="mensajeEspecial">
+      Gracias por existir, gracias por llegar a mi vida, gracias por formar esta familia contigo, gracias por estar junto a mi y elegime día tras día, se que estoy lleno de errores y equivocaciones, pero lucho día tras día para mejorar.
+      Te amo muchísimo. 💖
+    </p>
+    <p class="music-note">
+      Puedes agregar una canción especial editando la etiqueta <code>audio</code> en el HTML.
+    </p>
+
+    <!-- OPCIONAL: agrega un archivo mp3 en la misma carpeta y descomenta esto -->
+    <!--
+    <audio controls autoplay loop>
+      <source src="nuestra-cancion.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML.
+    </audio>
+    -->
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>Unas historias en imágenes</h2>
+      <p class="message">
+        Cada foto tiene algo que me recuerda momentos tan felices, que simple y sencillamente, me hacen querer vivir una infinidad más
+        No es solo por los lugares o los momentos, sino por la persona con la que los viví.
+      </p>
+
+      <div class="gallery">
+        <div class="photo">
+          <img src="foto1.jpeg" alt="Nuestro momento 1" />
+          <div class="caption">Nuestra primera navidad como familia, en nuestro hogarcito.</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto6.jpeg" alt="Nuestro momento 2" />
+          <div class="caption">¿Recuerdas lo lindo que fue comprar nuestras cositas?.</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpeg" alt="Nuestro momento 3" />
+          <div class="caption">Siempre siempre, sonrío tanto junto a ti, disfrutando de la vida, en cada ocasión te veo y me descubro tan enamorado de ti</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto4.jpeg" alt="Nuestro momento 4" />
+          <div class="caption">Salud, por nuestro nuevo hogar, inaugurar un hogar juntos fue un sueño mágico que tengo en mi corazón.</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto5.jpeg" alt="Nuestro momento 5" />
+          <div class="caption">Toda la vida, llevaré conmigo esta expreiencia nuestra llamada "Aprendiendo a Conducir", amo vivir esto funto a ti.</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpeg" alt="Nuestro momento 6" />
+          <div class="caption">Llenaste mi vida de magia, de sorpresa, de entusiasmo, de ganas de vivir. Gracias por tu maravillosa compañía, llevaré siempre en mi corazón el mejor cumpleaños que le hayan dado a alguien en la vida, todo gracias a ti.</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto7.jpeg" alt="Nuestro momento 7" />
+          <div class="caption">Estamos aquí para vivir 'n' mil aventuras, siempre de la mano, siempre juntos podemos soñar</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto8.jpeg" alt="Nuestro momento 8" />
+          <div class="caption">Porque lo más lindo de la vida es estarnos pensando sin importar la distancia, el amor nos acerca más de lo que la distancia puede</div>
+        </div>
+
+        <div class="photo">
+          <img src="foto9.jpeg" alt="Nuestro momento 9" />
+          <div class="caption">Mi primer concierto fue junto a ti, y algo cambió aquí, no puedo estar ya en conciertos sin ti, no sería lo mismo</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lo que más amo de ti</h2>
+      <p class="message">
+        AMO la persona que eres, amo tu inteligencia, tu humor, tu amabilidad, tu ternura, tu mirada, tu carita, tu feminidad, amo el gran corazón que tu tienes, tienes un corazón tan tan grande que la vida no me alcanza para comprenderlo, la mera existencia tuya en mi vida me ha dado tantos motivos para ir más allá, más adelante, más fuerte.
+        Pero lo que más amo de ti es algo que simplemente eres, está en tu forma de ser, logras hacer todo con amor, cada entrega en tu trabajo, cada palabra que me dices, cada acción de cuidado, cada interacción. Admiro profundamente esa entrega, ese esfuerzo, esas ganas, esa fortaleza. Y claro, eso también me cambia a mí, me hace querer ser mejor, a estar junto a ti en todo, a escucharte todo a querer luchar día tras día por esta familia.
+      </p>
+    </div>
+
+  </section>
+
+  <footer>
+    Hecho con mucho amor, solo para ti, mi amor. 💌
+  </footer>
+
+  <script>
+    function mostrarMensaje() {
+      const mensaje = document.getElementById('mensajeEspecial');
+      mensaje.style.display = 'block';
+    }
+
+    const heartsContainer = document.getElementById('hearts');
+    const totalHearts = 24;
+
+    for (let i = 0; i < totalHearts; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+      heart.style.animationDelay = (Math.random() * 8) + 's';
+      heart.style.fontSize = (14 + Math.random() * 24) + 'px';
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
